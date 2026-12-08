@@ -86,7 +86,7 @@ function pushdp
       ((idx++))
     done
     if [ "$pos" == "0" ]; then
-      pushd "$1" > /dev/null || return
+      pushd -- "$1" > /dev/null || return
       echo "pushd $1 | ph for help"
     else
       pushd "+$pos" > /dev/null || return
