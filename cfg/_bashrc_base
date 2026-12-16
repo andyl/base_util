@@ -313,13 +313,13 @@ gopen() {
     if [ $# -eq 0 ] && [ ! -t 0 ]; then
         # Read from stdin
         while read -r url; do
-            [ -n "$url" ] && gio open "$url"
+            [ -n "$url" ] && gio open "$url" 2>/dev/null
         done
     # If arguments were provided
     elif [ $# -gt 0 ]; then
         # Process each argument as a URL
         for url in "$@"; do
-            gio open "$url"
+            gio open "$url" 2>/dev/null
         done
     else
         echo "Usage: gopen URL [URL...]"
